@@ -1,4 +1,4 @@
-/* Only load the existing container after permission. Never forward form fields. */
+/* Only load the verified GA4 stream after permission. Never forward form fields. */
 (function () {
   'use strict';
   const key = 'ra-analytics-v1';
@@ -13,10 +13,11 @@
     active = true;
     gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
     gtag('set',{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
-    layer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    gtag('js',new Date());
+    gtag('config','G-9KBJG48FGD',{send_page_view:true});
     const s=document.createElement('script');
     s.async=true;
-    s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WQBXW6Q5';
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-9KBJG48FGD';
     document.head.appendChild(s);
   }
   const panel=document.createElement('aside');
