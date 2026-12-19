@@ -69,27 +69,31 @@ var CORE=[
   {
     "k": "Small businesses",
     "ic": "store",
-    "p": "Keep daily records ready for payroll, sales tax and year-end reporting, from owner-managed businesses to self-employed Uber and delivery drivers.",
+    "p": "Running a business is demanding enough without falling behind on paperwork. We organize your income, expenses and supporting records, reconcile your accounts, and prepare the reports and tax filings your business needs.",
     "pairs": [
       [
-        "Owner-managers",
-        "Corporate returns and shareholder transactions."
+        "Small corporations and owner-managers",
+        "Reconcile bank and credit card transactions, record shareholder transactions and prepare year-end records for T2 filing."
       ],
       [
-        "Food and retail",
-        "Reconcile point-of-sale reports, card fees and inventory."
+        "Restaurants and retail businesses",
+        "Match daily sales, payment processor deposits, supplier invoices and inventory records."
       ],
       [
         "Trades and construction",
-        "Track job costs, progress billings and subcontractors."
+        "Organize job revenue, materials, subcontractor invoices, payroll and project costs."
       ],
       [
-        "New businesses",
-        "Registration, bookkeeping setup and your first pay run."
+        "New and self-employed businesses",
+        "Set up bookkeeping records, organize receipts and prepare income tax and GST/HST filings as applicable."
       ],
       [
         "Uber and delivery drivers",
-        "Organize platform earnings, fees, mileage, vehicle expenses and GST/HST records for tax time."
+        "Reconcile platform earnings and fees, organize mileage and vehicle expenses, and prepare T1/T2125 and applicable GST/HST returns."
+      ],
+      [
+        "Service businesses and contractors",
+        "Record customer invoices, expenses and payments, reconcile outstanding balances and prepare monthly financial reports."
       ]
     ],
     "links": [
