@@ -1,0 +1,6 @@
+#ra-choice{position:fixed;bottom:16px;left:16px;z-index:9999;width:min(410px,calc(100% - 32px));padding:18px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);border:1px solid var(--line);border-radius:12px;font:15px/1.5 Inter,system-ui,sans-serif;max-height:80vh;overflow:auto}
+#ra-choice[hidden]{display:none}
+#ra-choice p{margin:0 0 12px}
+#ra-choice button,#ra-settings{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid currentColor;padding:9px 12px;border-radius:6px}
+#ra-settings{padding:4px 0;border:none;text-decoration:underline;font-size:14px}
+#ra-choice button:hover{background:var(--cream)}

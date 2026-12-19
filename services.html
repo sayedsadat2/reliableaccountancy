@@ -1,13 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-CA">
 <head>
-<!-- Google tag (Google Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQBXW6Q5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<link rel="stylesheet" href="/assets/css/analytics.css">
+<script defer src="/assets/js/analytics.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accounting and Tax Services | Reliable Accountancy</title>
@@ -29,7 +24,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
 
 <script type="application/ld+json">
 {
@@ -91,79 +86,17 @@
   ]
 }
 </script>
-<style>
-/* Layout idea: plain header, one reading column with card sections, sticky-free footer. Swap the header and footer for your site's own if you prefer. */
-:root{--bg:#f6f8fb;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#d8deea;--accent:#1b4f9c;--accent-ink:#fff;--display:'Bricolage Grotesque','Segoe UI',sans-serif;--body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--surface:#172138;--ink:#e8edf8;--muted:#9aa8c4;--line:#2a3856;--accent:#7fb0ff;--accent-ink:#0a1530;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1626;--surface:#172138;--ink:#e8edf8;--muted:#9aa8c4;--line:#2a3856;--accent:#7fb0ff;--accent-ink:#0a1530;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--body)}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:8px 12px;border-radius:8px;z-index:10}
-.skip:focus{left:8px}
-.wrap{max-width:900px;margin:0 auto;padding:0 20px}
-.site{border-bottom:1px solid var(--line);background:var(--surface)}
-.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
-.brand{font:700 1.15rem var(--display);color:var(--ink);text-decoration:none}
-.site nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.95rem}
-.site nav a{color:var(--ink);text-decoration:none;font-weight:500}
-.site nav a:hover{color:var(--accent)}
-.crumbs{font-size:.88rem;color:var(--muted);padding:16px 0 0}
-.crumbs a{color:var(--muted)}
-.hero{padding:22px 0 34px}
-.hero h1{font-size:clamp(2rem,5.5vw,3.1rem);max-width:18ch}
-.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:14px 0 22px}
-.cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-block;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;border:2px solid var(--accent)}
-.btn.main{background:var(--accent);color:var(--accent-ink)}
-.btn.alt{color:var(--accent)}
-section{padding:26px 0 4px}
-h2{font-size:clamp(1.4rem,3.2vw,1.9rem);margin-bottom:10px}
-h3{font-size:1.1rem;margin-bottom:6px}
-p{margin:0 0 1em;max-width:66ch}
-ul{margin:.3em 0 1em;padding-left:1.2em}
-li{margin:.25em 0}
-.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-width:0}
-.card p,.card ul{margin-bottom:0;font-size:.97rem}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
-.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 58px;position:relative;margin:0}
-.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .9rem/28px var(--display);text-align:center}
-.steps p{margin:0;color:var(--muted);font-size:.97rem}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.96rem}
-th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--display);font-size:.9rem;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-.note{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0;max-width:68ch;font-size:.97rem}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px}
-summary{cursor:pointer;font-weight:600}
-details p{margin:10px 0 0}
-.final{margin:36px 0 10px;background:var(--accent);color:var(--accent-ink);border-radius:18px;padding:26px 24px}
-.final h2{color:inherit}
-.final p{color:inherit;opacity:.92}
-.final .btn.main{background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
-.final .btn.alt{color:var(--accent-ink);border-color:var(--accent-ink)}
-footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 48px;color:var(--muted);font-size:.93rem}
-footer a{color:var(--muted)}
-.fine{font-size:.88rem;color:var(--muted)}
-</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/industry-page.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site"><div class="wrap">
   <a class="brand" href="/">Reliable Accountancy</a>
-  <nav aria-label="Main">
-    <a href="/services">Services</a>
-    <a href="/#process">Process</a>
-    <a href="/#dates">CRA dates</a>
-    <a href="/#faq">FAQ</a>
-    <a href="/#book">Book a meeting</a>
-  </nav>
+  <nav aria-label="Main"><a href="/services">Services</a><a href="/#industries">Industries</a><a href="/blog">Blog</a><a href="/resources">Useful links</a><a href="/#contact">Contact</a><a class="btn solid sm" href="/#book">Book a meeting</a></nav>
 </div></header>
 
 <main id="main"><div class="wrap">
@@ -172,14 +105,14 @@ footer a{color:var(--muted)}
 <p class="lead">We help small businesses, self-employed people and newcomer entrepreneurs keep their books clean and meet their tax and CRA obligations. Pick a service to see what is included, what to bring and how it works.</p>
 <div class="cta"><a class="btn main" href="/#book">Book a free first meeting</a><a class="btn alt" href="tel:+14379282278">Call 437-928-2278</a></div></div>
 <section><h2>Our services</h2><div class="cards"><a class="card" href="/personal-tax-t1" style="text-decoration:none;color:inherit"><h3>Personal tax (T1)</h3><p>We prepare and file your personal tax return, including employment, self-employed, rental and rideshare income. We look for the deductions and credits you can claim and explain the result before anything is sent to the CRA.</p><p><b>Best for:</b> employees, self-employed people, drivers and newcomers filing their first Canadian return.</p><p><b>See details &rarr;</b></p></a><a class="card" href="/accounting-and-bookkeeping" style="text-decoration:none;color:inherit"><h3>Bookkeeping</h3><p>Monthly or quarterly bookkeeping in QuickBooks Online: transactions sorted, bank and credit card accounts reconciled, and clear reports. If your books have fallen behind, we catch them up.</p><p><b>Best for:</b> small business owners who want clean records and no surprises at year end.</p><p><b>See details &rarr;</b></p></a><a class="card" href="/corporate-income-tax-t2" style="text-decoration:none;color:inherit"><h3>Corporate tax (T2)</h3><p>Year-end financial statements and your T2 corporate return, filed electronically. Every corporation must file each year, even with no income, and we tell you what is owing and when to pay.</p><p><b>Best for:</b> owner-managed corporations, new corporations and companies behind on filing.</p><p><b>See details &rarr;</b></p></a><a class="card" href="/hst-gst-filing" style="text-decoration:none;color:inherit"><h3>GST/HST filing</h3><p>Registration, return preparation and filing, and input tax credits on your business costs. We also help with CRA letters about your account.</p><p><b>Best for:</b> businesses, contractors and rideshare drivers, who must register from the first dollar.</p><p><b>See details &rarr;</b></p></a><a class="card" href="/payroll" style="text-decoration:none;color:inherit"><h3>Payroll</h3><p>Pay runs, CPP, EI and income tax deductions, CRA remittances, T4 slips and records of employment, done correctly and on time.</p><p><b>Best for:</b> small employers and owner-managers who pay themselves a salary.</p><p><b>See details &rarr;</b></p></a><a class="card" href="/incorporate-your-business" style="text-decoration:none;color:inherit"><h3>Incorporation</h3><p>A short talk about whether incorporating suits you, the Nuans name search, and set-up of the CRA accounts a new corporation needs.</p><p><b>Best for:</b> new business owners, growing sole proprietors and partners.</p><p><b>See details &rarr;</b></p></a></div></section>
-  <section><h2>Who we help</h2>
-<div class="cards">
-<!-- CONFIRM before publishing: that you offer service in Dari and Pashto. --><div class="card"><h3>Newcomers to Canada</h3><p>Your first Canadian tax return unlocks benefits and credits, and starting a business correctly saves trouble later. We explain each step in plain language and can help in Dari and Pashto as well as English. See <a href="/personal-tax-t1">personal tax</a> and <a href="/incorporate-your-business">incorporation</a>.</p></div>
-<div class="card"><h3>Rideshare and delivery drivers</h3><p>Drivers must register for GST/HST from their first dollar of rideshare income, and they can claim vehicle and phone costs with the right records. We set up registration and prepare your <a href="/hst-gst-filing">GST/HST returns</a> and <a href="/personal-tax-t1">personal return</a>.</p></div>
-<div class="card"><h3>Small corporations and owner-managers</h3><p>Clean books, <a href="/payroll">payroll</a>, year-end statements and your <a href="/corporate-income-tax-t2">T2 return</a>, handled by one team so your numbers agree from month to month.</p></div>
-</div>  <p>Looking for bookkeeping for your type of business? See <a href="/construction-bookkeeping">construction bookkeeping</a> and <a href="/bookkeeping-for-healthcare-professionals">bookkeeping for healthcare professionals</a>.</p>
-  </section>
-<section><h2>How to choose</h2><p>Not sure where to start? Book a free first meeting. Tell us about your situation, and we will tell you which services you need, what to bring, and how we quote our fees.</p></section>
+  <section id="clients"><h2>Who we help</h2><div class="cards">
+<a class="card" href="/bookkeeping-for-healthcare-professionals"><h3>Healthcare professionals</h3><p>Doctors, dentists, massage therapists and other practitioners can match clinic reports and insurer payments to deposits.</p></a>
+<a class="card" href="/trucking-accounting"><h3>Trucking companies and owner-operators</h3><p>Track load revenue, fuel deductions, financing and profitability by truck.</p></a>
+<a class="card" href="/rideshare-and-delivery-accounting"><h3>Uber and delivery drivers</h3><p>Separate passenger fares and delivery income, review GST/HST and organize vehicle records.</p></a>
+<a class="card" href="/accounting-and-bookkeeping"><h3>Small businesses and owner-managers</h3><p>Connect bookkeeping, payroll and corporate tax records so year-end figures agree.</p></a>
+<a class="card" href="/personal-tax-t1"><h3>Individuals, families and newcomers</h3><p>Organize first Canadian returns, tax slips and documents for credits and benefits.</p></a>
+<a class="card" href="/construction-bookkeeping"><h3>Construction and trades</h3><p>Track job costs, supplier bills, subcontractors and holdbacks.</p></a>
+</div></section>
 <section><h2>Find us and read our reviews</h2><p>305 Milner Ave, Unit 700, Scarborough, ON M1B 3V4</p>
     <div class="cta"><a class="btn alt" href="https://www.google.com/maps?q=305+Milner+Ave+Unit+700+Scarborough+ON+M1B+3V4" target="_blank" rel="noopener">Find us on Google Maps</a><a class="btn alt" href="https://search.google.com/local/reviews?placeid=ChIJ6f3eZR0TLq4Ro36AuXFIqjY" target="_blank" rel="noopener">Read our Google reviews</a><a class="btn alt" href="https://search.google.com/local/writereview?placeid=ChIJ6f3eZR0TLq4Ro36AuXFIqjY" target="_blank" rel="noopener">Leave a review</a></div></section>
   <div class="final"><h2>Not sure which service you need?</h2><p>Book a free first meeting. Tell us about your situation and we will point you to the right one.</p>
@@ -187,6 +120,7 @@ footer a{color:var(--muted)}
 </div></main>
 
 <footer><div class="wrap">
+  <nav aria-label="More information"><a href="/#process">Our process</a><a href="/#dates">CRA dates</a><a href="/#faq">FAQ</a><a href="/#privacy">Privacy</a></nav>
   <p><b>Reliable Accountancy</b><br>
   Scarborough, Ontario. Serving Toronto and the GTA.<br>
   <a href="tel:+14379282278">437-928-2278</a> · <a href="tel:+14169390201">416-939-0201</a> · <a href="mailto:info@reliableaccountancy.ca">info@reliableaccountancy.ca</a></p>

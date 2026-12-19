@@ -26,8 +26,9 @@ function drawDir(){
 IND.forEach(function(x){$("lInd").appendChild(el("option","",x[0]))});
 drawDir();
 $("listForm").onsubmit=function(e){e.preventDefault();var f=this;
-  send("Business listing request",{Name:$("lName").value.trim(),Industry:$("lInd").value,City:$("lCity").value.trim(),Link:$("lWeb").value.trim(),About:$("lWhat").value.trim(),Services:$("lSvc").value.trim(),Email:$("lMail").value.trim(),Consent:"Agreed to publish"},$("lHp").value,function(ok,m){say($("lMsg"),ok,m);if(ok)f.reset()})};
+  send("Business listing request",{Name:$("lName").value.trim(),Industry:$("lInd").value,City:$("lCity").value.trim(),Link:$("lWeb").value.trim(),About:$("lWhat").value.trim(),Services:$("lSvc").value.trim(),Email:$("lMail").value.trim(),Consent:"Agreed to publish"},$("lHp").value,function(ok,m){say($("lMsg"),ok,m);if(ok&&m!=="mailto")f.reset()})};
 /* contact */
 $("quote").onsubmit=function(e){e.preventDefault();var f=this;
-  send("Website enquiry",{Name:($("qFirst").value+" "+$("qLast").value).trim(),Company:$("qCo").value,Phone:$("qPhone").value,Email:$("qMail").value,Service:$("qSvc").value,Message:$("qMsg").value},$("qHp").value,function(ok,m){say($("quoteOk"),ok,m);if(ok)f.reset()})};
+  send("Website enquiry",{Name:($("qFirst").value+" "+$("qLast").value).trim(),Company:$("qCo").value,Phone:$("qPhone").value,Email:$("qMail").value,Service:$("qSvc").value,Message:$("qMsg").value},$("qHp").value,function(ok,m){say($("quoteOk"),ok,m);if(ok&&m!=="mailto")f.reset()})};
 })();
+

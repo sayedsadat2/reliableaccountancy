@@ -174,20 +174,21 @@ function buildLead(){
     if(!d.phone&&!d.email){note.textContent="Please add a phone number or an email so we can reply.";note.className="ra-note err";return}
     go.disabled=true;note.className="ra-note";note.textContent="Sending…";
     var ep=endpoint();
-    function done(ok){
+    function done(ok,mode){
       go.disabled=false;
+      if(mode==="mailto"){note.textContent="Send the draft in your email app to complete your request. If no draft opened, email "+C.email+".";return}
       if(ok){f.reset();hideLead();addMsg("bot","Thank you, "+d.name.split(" ")[0]+". Your message has been sent and a person will reply by the next business day.");setChips(chipsFromActions(["book"]));note.textContent="We use these details only to reply to you."}
       else{note.className="ra-note err";note.textContent="Sorry, that did not send. Please email "+C.email+" or call "+(C.phone||"us")+"."}
     }
     if(ep){
       fetch(ep+"/api/web/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)})
-        .then(function(r){done(r.ok)}).catch(function(){fallbackForm(d,done)});
+        .then(function(r){if(!d.website&&window.raTrack)window.raTrack(r.ok?"generate_lead":"form_error","chat");done(r.ok)}).catch(function(){fallbackForm(d,done)});
     }else fallbackForm(d,done);
   };
   return f;
 }
 function fallbackForm(d,done){
-  send("Chat message",{Name:d.name,Phone:d.phone,Email:d.email,Language:d.language,Message:d.message},d.website,function(ok){done(ok)});
+  send("Chat message",{Name:d.name,Phone:d.phone,Email:d.email,Language:d.language,Message:d.message},d.website,done);
 }
 function showLead(){lead.hidden=false;form.hidden=true;qr.hidden=true;log.classList.add("short");var n=lead.querySelector("input");if(n)n.focus();log.scrollTop=log.scrollHeight}
 function hideLead(){lead.hidden=true;form.hidden=false;qr.hidden=false;log.classList.remove("short");input.focus()}

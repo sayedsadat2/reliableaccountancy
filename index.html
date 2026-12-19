@@ -1,13 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-CA" class="">
 <head>
-<!-- Google tag (Google Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WQBXW6Q5"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+<link rel="stylesheet" href="/assets/css/analytics.css">
+<script defer src="/assets/js/analytics.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Accountant in Scarborough, ON | Reliable Accountancy</title>
@@ -36,6 +31,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/header.css">
 <link rel="stylesheet" href="assets/css/sections.css">
+<style>.industry-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.itab{overflow-wrap:anywhere;min-width:0}</style>
 <link rel="stylesheet" href="assets/css/booking.css">
 <link rel="stylesheet" href="assets/css/forms.css">
 <link rel="stylesheet" href="assets/css/footer.css">
@@ -53,6 +49,8 @@
 <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
 <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4M8 17v-3M12 17v-5M16 17v-2"/></symbol>
+<symbol id="i-health" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 17V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2M2 17h2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></symbol>
 <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M10 21v-5h4v5"/></symbol>
 <symbol id="i-hat" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 5v6M9 11V8a3 3 0 0 1 6 0v3"/></symbol>
@@ -84,7 +82,7 @@
     <li><a class="l" href="#industries">Industries</a></li>
     <li><a class="l" href="#process">Process</a></li>
     <li><a class="l" href="#dates">Deadlines</a></li>
-    <li><a class="l" href="#showcase">Showcase</a></li>
+    <li><a class="l" href="/resources">Resources</a></li>
     <li><a class="l" href="#faq">FAQ</a></li>
     <li><a class="l" href="#contact">Contact</a></li>
     <li><a class="l" id="portalLink" href="#" hidden>Client login</a></li>
@@ -138,7 +136,7 @@
     <article class="card"><div class="ibox"><svg class="ic"><use href="#i-book"/></svg></div><h3><a href="/accounting-and-bookkeeping">Bookkeeping</a></h3><p>Monthly or quarterly bookkeeping in QuickBooks, Xero, Sage or Excel. Bank and credit card reconciliation, accounts payable and receivable, and clean books at year end.</p><a class="more-link" href="/accounting-and-bookkeeping">Bookkeeping details &rarr;</a></article>
     <article class="card"><div class="ibox"><svg class="ic"><use href="#i-wallet"/></svg></div><h3><a href="/payroll">Payroll</a></h3><p>Pay runs, CPP, EI and income tax source deductions, CRA remittances, T4 and T4A slips, Records of Employment and year-end summaries. Ontario employers: WSIB and Employer Health Tax support.</p><a class="more-link" href="/payroll">Payroll details &rarr;</a></article>
     <article class="card"><div class="ibox"><svg class="ic"><use href="#i-receipt"/></svg></div><h3><a href="/hst-gst-filing">GST/HST</a></h3><p>Registration, regular filing and input tax credit review. We apply the right rate for Ontario and other provinces, and keep your records ready for CRA.</p><a class="more-link" href="/hst-gst-filing">GST/HST details &rarr;</a></article>
-    <article class="card"><div class="ibox"><svg class="ic"><use href="#i-file"/></svg></div><h3>Personal &amp; corporate tax</h3><p>T1 returns for employees, self-employed people, landlords, students and seniors. T2 returns with CCA schedules and GIFI statements. Self-employed and rental income handled too.</p><a class="more-link" href="/personal-tax-t1">Personal tax (T1) &rarr;</a><a class="more-link" href="/corporate-income-tax-t2">Corporate tax (T2) &rarr;</a></article>
+    <article class="card"><div class="ibox"><svg class="ic"><use href="#i-file"/></svg></div><h3><a href="/personal-tax-t1">Personal</a> &amp; <a href="/corporate-income-tax-t2">corporate tax</a></h3><p>T1 returns for employees, self-employed people, landlords, students and seniors. T2 returns with CCA schedules and GIFI statements. Self-employed and rental income handled too.</p><a class="more-link" href="/personal-tax-t1">Personal tax (T1) &rarr;</a><a class="more-link" href="/corporate-income-tax-t2">Corporate tax (T2) &rarr;</a></article>
     <article class="card"><div class="ibox"><svg class="ic"><use href="#i-building"/></svg></div><h3><a href="/incorporate-your-business">Business registration</a></h3><p>Federal or Ontario incorporation, Business Number, and GST/HST and payroll accounts set up correctly. CRA My Account set-up and help with CRA letters.</p><a class="more-link" href="/incorporate-your-business">Incorporation details &rarr;</a></article>
     <article class="card"><div class="ibox"><svg class="ic"><use href="#i-chart"/></svg></div><h3>Planning &amp; advice</h3><p>Owner pay, dividends versus salary, cash flow and budgets, explained in plain language. Financial statements for management use. These are not audit or review reports.</p><a class="more-link" href="/services">All services &rarr;</a></article>
   </div>
@@ -149,15 +147,9 @@
   <p class="lead">Each industry has its own tax rules, cash cycles and records. Choose yours to see how we help.</p>
   <div class="itabs" id="itabs" role="tablist" aria-label="Main industries"></div>
   <div class="ipanel" id="ipanel" role="tabpanel" aria-live="polite"></div>
-  <div class="industry-summary" style="margin:32px 0">
-    <h3><a href="/bookkeeping-for-healthcare-professionals">Medical and dental accounting</a></h3>
-    <p>Match OHIP, insurance and associate payments to your practice records.</p>
-    <h3><a href="/trucking-accounting">Trucking accounting</a></h3>
-    <p>Reconcile carrier settlements and track fuel, repairs and profit by truck.</p>
-  </div>
-  <div class="industry-summary" style="margin:32px 0"><h3 style="margin-top:20px">Import and export</h3><p>Bookkeeping for importers and exporters, including GST paid at the border, customs records and foreign currency transactions.</p><h3 style="margin-top:20px">Small business</h3><p>Monthly or quarterly bookkeeping, payroll, GST/HST filing and year-end corporate or personal tax for small businesses in Scarborough and the GTA.</p><h3 style="margin-top:20px">Trades and schools</h3><p>Payroll, vehicle and equipment records and input tax credit review for trades and private schools, including driving schools.</p><h3 style="margin-top:20px">Individuals</h3><p>Personal tax returns for employees, self-employed people, rideshare drivers, landlords, students, seniors and newcomers.</p></div>
-<h3 style="margin-top:48px">More industries we serve</h3>
-  <div class="more" id="more"></div>
+  <details style="margin-top:28px"><summary style="cursor:pointer;font-weight:600">More industries we serve</summary>
+  <div class="more" id="more"></div></details>
+  <p style="margin-top:20px"><a href="/services#clients">Browse all client groups and services</a></p>
 </div></section>
 
 <section class="promise"><div class="wrap"><p>We keep your records clean and your filings on time, so you can focus on what you do best.</p><span>The Reliable Accountancy promise · We help to comply</span></div></section>
@@ -204,10 +196,10 @@
     <form class="bk-form" id="bkForm" hidden>
       <p id="bkSum" style="font-weight:600;margin-bottom:12px"></p>
       <div class="f"><div class="row"><label>Your name<input id="bName" required autocomplete="name"></label><label>Email<input id="bEmail" type="email" required autocomplete="email"></label></div>
-      <div class="row"><label>Phone<input id="bPhone" type="tel" autocomplete="tel"></label><label>Topic<select id="bTopic"><option>Personal tax</option><option>Corporate tax</option><option>Bookkeeping</option><option>Payroll</option><option>GST/HST</option><option>Business registration</option><option>Something else</option></select></label></div>
+      <div class="row"><label>Phone<input id="bPhone" type="tel" autocomplete="tel"></label><label>Topic<select id="bTopic"><option>Personal tax</option><option>Corporate tax</option><option>Bookkeeping</option><option>Payroll</option><option>GST/HST</option><option>Business registration</option><option>Healthcare accounting</option><option>Trucking accounting</option><option>Uber and delivery</option><option>Something else</option></select></label></div>
       <label>Anything we should know?<textarea id="bNote" rows="2"></textarea></label>
       <input class="hp" id="bHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div><button class="btn solid" type="submit">Request this time</button></div></div></form>
+      <div><button class="btn solid" type="submit">Prepare booking email</button></div></div></form>
     <div class="bk-form" id="bkDone" hidden role="status"></div>
   </div>
 </div></section>
@@ -224,9 +216,9 @@
   <p class="note" style="margin-top:14px">When a date falls on a weekend or holiday, CRA moves it to the next business day. Dates vary by situation, so confirm yours with us or on canada.ca.</p>
 </div></section>
 
-<section class="sec" id="insights" hidden><div class="wrap">
+<section class="sec" id="insights"><div class="wrap">
   <div class="kick">Insights</div><h2>Tax and business <em>updates</em></h2>
-  <div class="dir" id="insCards"></div>
+  <div class="dir" id="insCards"><div class="card"><h3><a href="/payroll-checklist-ontario">Your first payroll in Ontario</a></h3><p>Follow a clinic assistant’s first pay run from timesheet to bank deposit.</p><a href="/blog">Accounting blog</a></div><div class="card"><h3><a href="/resources">Useful links</a></h3><p>Find CRA My Account, My Service Canada Account and the Ontario Business Registry.</p></div></div>
 </div></section>
 
 <section class="sec navy" id="stories" hidden><div class="wrap">
@@ -271,11 +263,11 @@
       <div class="row"><label>First name<input id="qFirst" required autocomplete="given-name"></label><label>Last name<input id="qLast" required autocomplete="family-name"></label></div>
       <div class="row"><label>Company name (if any)<input id="qCo" autocomplete="organization"></label><label>Phone<input id="qPhone" type="tel" autocomplete="tel"></label></div>
       <label>Email<input id="qMail" type="email" required autocomplete="email"></label>
-      <label>Service needed<select id="qSvc"><option>Personal tax</option><option>Corporate tax</option><option>Bookkeeping</option><option>Payroll</option><option>GST/HST</option><option>Business registration</option><option>Advice and planning</option></select></label>
+      <label>Service needed<select id="qSvc"><option>Personal tax</option><option>Corporate tax</option><option>Bookkeeping</option><option>Payroll</option><option>GST/HST</option><option>Business registration</option><option>Healthcare accounting</option><option>Trucking accounting</option><option>Uber and delivery</option><option>Advice and planning</option></select></label>
       <label>How can we help?<textarea id="qMsg" rows="4"></textarea></label>
       <input class="hp" id="qHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="note" style="margin:0">We use these details only to reply to you. See the privacy notice below.</p>
-      <div><button class="btn solid" type="submit">Let's talk</button></div>
+      <p class="note" style="margin:0">Send the draft in your email app to complete your request. Please leave out SINs, account numbers and medical details.</p>
+      <div><button class="btn solid" type="submit">Prepare inquiry email</button></div>
       <div class="ok" id="quoteOk" role="status"></div>
     </form>
   </div>
@@ -297,25 +289,26 @@
     <div><a class="logo" href="#top" aria-label="Reliable Accountancy home"><svg class="mark" viewBox="0 0 120 110" aria-hidden="true"><use href="#i-logo"/></svg><span><b>Reliable Accountancy</b><small>We Help to Comply</small></span></a>
       <p>Scarborough, Ontario<br>Bookkeeping, payroll, GST/HST, tax, registration and advice for Canadian businesses and families.</p></div>
     <div><h4>Services</h4><a href="/accounting-and-bookkeeping">Bookkeeping</a><a href="/payroll">Payroll</a><a href="/hst-gst-filing">GST/HST</a><a href="/personal-tax-t1">Personal tax (T1)</a><a href="/corporate-income-tax-t2">Corporate tax (T2)</a><a href="/incorporate-your-business">Incorporation</a><a href="/dari/personal-tax-t1" hreflang="fa-AF" lang="fa-AF">مالیات شخصی (دری)</a></div>
-    <div><h4>Industries</h4><a href="#industries">Import and export</a><a href="#industries">Small business</a><a href="#industries">Trades and schools</a><a href="#industries">Individuals</a></div>
-    <div><h4>Company</h4><a href="#process">Our process</a><a href="#dates">Deadlines</a><a href="#showcase">Business showcase</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="tel:+14379282278">437-928-2278</a><a href="tel:+14169390201">416-939-0201</a></div>
+    <div><h4>Industries</h4><a href="/bookkeeping-for-healthcare-professionals">Healthcare</a><a href="/trucking-accounting">Trucking</a><a href="/rideshare-and-delivery-accounting">Uber and delivery</a><a href="/accounting-and-bookkeeping">Small businesses</a><a href="/personal-tax-t1">Individuals and families</a></div>
+    <div><h4>Company</h4><a href="/blog">Blog</a><a href="/resources">Useful links</a><a href="#process">Our process</a><a href="#dates">Deadlines</a><a href="#showcase">Business showcase</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="tel:+14379282278">437-928-2278</a><a href="tel:+14169390201">416-939-0201</a></div>
   </div>
   <div class="social" hidden><h4>Follow us</h4><div id="socialLinks"></div></div>
   <details id="privacy"><summary>Privacy notice</summary>
+    <p>If you allow analytics, Google Tag Manager loads to measure page visits and actions such as contact clicks and form handoffs. Google Analytics may use cookies and device information. Our event code excludes form answers. Choose Analytics settings in the footer to change your preference.</p>
     <p>When you use a form or book a call on this site, we collect the details you type (such as your name, email, phone and message) so we can reply and prepare for your meeting. We do not sell your information or use it for anything unrelated. We share it only with service providers who help us run our email and scheduling, and when the law requires it. We keep client records for the period CRA requires, generally six years. To ask for access to, correction of or removal of your information, email info@reliableaccountancy.ca. The map and review links on this page are provided by Google and are subject to Google's own privacy policy.</p></details>
   <div class="fine">© 2026 Reliable Accountancy. All rights reserved. Information on this site is general and is not personal tax advice.</div>
 </div></footer>
 
 <a class="float" id="fallbackFloat" href="#book" aria-label="Got a question? Get in touch"><svg class="ic" style="width:20px;height:20px"><use href="#i-chat"/></svg><span>Got a question?</span></a>
 <script src="assets/js/config.js" defer></script>
-<script src="assets/js/content.js" defer></script>
-<script src="assets/js/core.js" defer></script>
+<script src="assets/js/content.js?v=2" defer></script>
+<script src="assets/js/core.js?v=2" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/partners.js" defer></script>
-<script src="assets/js/industries.js" defer></script>
-<script src="assets/js/showcase.js" defer></script>
+<script src="assets/js/industries.js?v=2" defer></script>
+<script src="assets/js/showcase.js?v=2" defer></script>
 <script src="assets/js/booking.js" defer></script>
 <script src="assets/js/social.js" defer></script>
-<script src="assets/js/chat.js" defer></script>
+<script src="assets/js/chat.js?v=2" defer></script>
 </body>
 </html>

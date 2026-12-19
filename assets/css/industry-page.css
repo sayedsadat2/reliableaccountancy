@@ -11,3 +11,29 @@ details{padding:18px 0;border-top:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600}details p{max-width:72ch;margin:12px 0 0}
 em{color:var(--accent)}body{overflow-wrap:anywhere}
 @media(max-width:800px){.pair{grid-template-columns:1fr}nav{font-size:.92rem}h1{font-size:clamp(2rem,8vw,3rem)}}
+
+/* Service guides, articles and resource directory */
+.crumbs{margin:32px 0 0;font-size:.9rem;color:var(--muted)}
+.hero,.final{padding:clamp(28px,5vw,62px) 0}
+.hero h1{max-width:25ch}
+.hero{border-bottom:1px solid var(--line)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.btn.main{background:var(--red);color:white}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--card);text-decoration:none}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+a.card:hover,a.card:focus-visible{border-color:var(--accent);box-shadow:var(--shadow)}
+a.card h3{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.steps{padding-inline-start:1.6em}
+.steps li{padding:10px 0}
+.steps li::marker{font-weight:700;color:var(--accent)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:start}
+td,th{padding:14px;border:1px solid var(--line);text-align:start;vertical-align:top}
+th,.note{background:var(--cream)}
+.note{margin:22px 0;padding:18px;border-inline-start:4px solid var(--red)}
+.fine{font-size:.9rem}
+[dir=rtl] :is(body,h1,h2,h3,.btn){font-family:Vazirmatn,Arial,sans-serif;line-height:1.7}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.reading{max-width:800px}
+footer nav{margin:16px 0}

@@ -8,12 +8,15 @@ function chips(box,items,curv,fn){box.innerHTML="";items.forEach(function(x){var
 /* sending: endpoint if set, otherwise opens the visitor's email app */
 function send(kind,fields,hp,cb){
   if(hp){cb(true,"spam");return}
+  var method=kind.indexOf("Meeting request")===0?"meeting":kind==="Website enquiry"?"quote":kind==="Chat message"?"chat":"directory";
+  function record(event){if(window.raTrack)window.raTrack(event,method)}
   if(C.formEndpoint){
     var p={_form:kind};for(var k in fields)p[k]=fields[k];
     fetch(C.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(p)})
-      .then(function(r){if(!r.ok)throw new Error("bad");cb(true,"sent")}).catch(function(){cb(false)});
+      .then(function(r){if(!r.ok)throw new Error("bad");if(method!=="directory")record("generate_lead");cb(true,"sent")}).catch(function(){record("form_error");cb(false)});
   }else{
     var body=Object.keys(fields).map(function(k){return k+": "+fields[k]}).join("\n");
+    record("email_draft");
     location.href="mailto:"+C.email+"?subject="+encodeURIComponent(kind+" - "+(fields.Name||""))+"&body="+encodeURIComponent(body);
     cb(true,"mailto");
   }
