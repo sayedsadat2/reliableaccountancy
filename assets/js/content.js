@@ -69,7 +69,7 @@ var CORE=[
   {
     "k": "Small businesses",
     "ic": "store",
-    "p": "Keep daily records ready for payroll, sales tax and year-end reporting.",
+    "p": "Keep daily records ready for payroll, sales tax and year-end reporting, from owner-managed businesses to self-employed Uber and delivery drivers.",
     "pairs": [
       [
         "Owner-managers",
@@ -86,6 +86,10 @@ var CORE=[
       [
         "New businesses",
         "Registration, bookkeeping setup and your first pay run."
+      ],
+      [
+        "Uber and delivery drivers",
+        "Organize platform earnings, fees, mileage, vehicle expenses and GST/HST records for tax time."
       ]
     ],
     "links": [
@@ -96,6 +100,10 @@ var CORE=[
       [
         "construction-bookkeeping",
         "Construction services"
+      ],
+      [
+        "rideshare-and-delivery-accounting",
+        "Uber and delivery driver accounting"
       ]
     ]
   },
