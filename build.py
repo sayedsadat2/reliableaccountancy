@@ -15,8 +15,11 @@ It creates, only when missing or when they are files this script made earlier:
 A real page you have built at an old address (for example personal-tax-t1.html) is never overwritten.
 Run it again every time you add or remove a page, then upload the changed files.
 """
+import datetime
 import json
 import os
+import re
+import subprocess
 import sys
 
 # Choose ONE host and use it everywhere (canonical tags, schema, sitemap, social links).
@@ -122,7 +125,8 @@ def make_404():
 
 
 def page_urls():
-    urls = {"/"}
+    """Return {url: file path} for every real page. The URL comes from the page's canonical tag when it has one."""
+    urls = {"/": os.path.join(SITE_DIR, "index.html")}
     for root, dirs, files in os.walk(SITE_DIR):
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("node_modules",)]
         for fn in files:
@@ -135,19 +139,34 @@ def page_urls():
             rel = os.path.relpath(path, SITE_DIR).replace(os.sep, "/")
             if rel == "index.html":
                 continue
-            if rel.endswith("/index.html"):
-                urls.add("/" + rel[: -len("index.html")])
+            m = re.search(r'<link rel="canonical" href="' + re.escape(HOST) + r'([^"]*)"', text)
+            if m:
+                urls[m.group(1) or "/"] = path
+            elif rel.endswith("/index.html"):
+                urls["/" + rel[: -len("index.html")]] = path
             else:
-                urls.add("/" + rel[: -len(".html")])
-    return sorted(urls, key=lambda u: (u != "/", u))
+                urls["/" + rel[: -len(".html")]] = path
+    return dict(sorted(urls.items(), key=lambda kv: (kv[0] != "/", kv[0])))
+
+
+def last_modified(path):
+    """Date of the last git commit that touched the file, or the file's own date if git is not available."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%ad", "--date=short", "--", os.path.relpath(path, SITE_DIR)],
+                             cwd=SITE_DIR, capture_output=True, text=True, timeout=10).stdout.strip()
+        if out:
+            return out
+    except Exception:
+        pass
+    return datetime.date.fromtimestamp(os.path.getmtime(path)).isoformat()
 
 
 def make_sitemap():
     urls = page_urls()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        lines.append("  <url><loc>" + HOST + u + "</loc></url>")
+    for u, path in urls.items():
+        lines.append("  <url><loc>" + HOST + u + "</loc><lastmod>" + last_modified(path) + "</lastmod></url>")
     lines.append("</urlset>")
     write(os.path.join(SITE_DIR, "sitemap.xml"), "\n".join(lines) + "\n")
     print("sitemap.xml with %d page(s):" % len(urls))

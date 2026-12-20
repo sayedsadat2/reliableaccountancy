@@ -20,7 +20,11 @@ assets/
     chat.css                Chat bubble and WhatsApp button
   js/
     config.js               ** SETTINGS: email, phone, forms, booking link, WhatsApp, receptionist **
+    config.min.js           Compact copy of config.js that the pages load (see "Minified scripts" below)
     content.js              Industries text
+    content.min.js          Compact copy of content.js that the pages load
+    analytics.js            Google Analytics, loaded only after the visitor allows it
+    analytics.min.js        Compact copy of analytics.js that the pages load
     core.js                 Shared helpers (do not edit)
     motion.js               Scroll animations, sticky header, mobile menu
     partners.js             The scrolling "Companies we work with" strip
@@ -55,6 +59,12 @@ docs/
 | Turn the chat bubble or WhatsApp off | `config.js` → `chat.enabled: false` or `whatsapp.enabled: false` |
 
 After any change: save, refresh the browser, upload the changed files.
+
+## Minified scripts
+The pages load `config.min.js`, `content.min.js` and `analytics.min.js`: the same code with comments and spaces removed, so it downloads faster. Keep editing the normal files (`config.js`, `content.js`, `analytics.js`). **After editing one, refresh its `.min.js` copy**, or the site keeps showing the old values:
+
+- Easiest: run `npx terser assets/js/config.js -o assets/js/config.min.js` (same for `content` or `analytics`). Needs Node.js.
+- No tools: copy the edited file over its `.min.js` copy (for example, save `config.js` again as `config.min.js`). The site works the same; only the SEO tool's "unminified" notice comes back.
 
 ## WhatsApp
 `config.js` → `whatsapp.number` is digits only with the country code, no `+` or spaces (it is set to the office number, 14169390201). **Check that this number is registered on WhatsApp**, or change it to your WhatsApp Business number. Visitors who press the green button open a WhatsApp chat with a ready-made first line you can edit in `whatsapp.message`.
