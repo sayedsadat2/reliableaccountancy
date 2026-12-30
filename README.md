@@ -45,7 +45,7 @@ docs/
 
 | I want to… | Edit |
 |---|---|
-| Change my email or phone | `assets/js/config.js` (`email`, `phone`, `phoneTel`, `phone2`, `phone2Tel`), and the text in `index.html` (search for `437-928-2278` and `416-939-0201`) |
+| Change my email or phone | `assets/js/config.js` (`email`, `phone`, `phoneTel`, `phone2`, `phone2Tel`), and the text in `index.html` (search for `416-939-0201`) |
 | Change colours | `assets/css/base.css`, the `:root{ ... }` block at the top (`--red`, `--navy`, `--pink`) |
 | Replace the hero video | Save a new MP4 as `assets/video/hero.mp4` (H.264, 1280x720 or 1920x1080, no sound needed, 6 to 10 seconds, under 2 MB) and a matching still frame as `assets/img/hero-poster.jpg`. Same file names, nothing else to change |
 | Change the headline | `index.html`, the `<h1>` inside `<section class="hero">` |
