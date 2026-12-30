@@ -6,10 +6,10 @@ window.SITE_CONFIG = {
 
   /* ---- Contact details (used by forms, chat and footer links) ---- */
   email: "info@reliableaccountancy.ca",
-  phone: "437-928-2278",            // main number, shown first
-  phoneTel: "+14379282278",         // used for tap-to-call links
-  phone2: "416-939-0201",           // second number (shown after the main one)
-  phone2Tel: "+14169390201",
+  phone: "416-939-0201",            // office number
+  phoneTel: "+14169390201",         // used for tap-to-call links
+  phone2: "",                        // optional second number
+  phone2Tel: "",
 
   /* ---- Forms ---- */
   formEndpoint: "",   // paste a Formspree / Web3Forms / your own endpoint URL to send forms without opening email
