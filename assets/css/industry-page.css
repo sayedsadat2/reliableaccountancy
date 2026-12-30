@@ -37,13 +37,8 @@ th,.note{background:var(--cream)}
 .ltr{direction:ltr;unicode-bidi:isolate}
 .reading{max-width:800px}
 footer nav{margin:16px 0}
-
-/* Logo lockup, same as the home page */
-a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);text-align:left}
+/* Home page logo mark beside the name, on the navy header */
+a.brand{display:flex;align-items:center;gap:10px;color:#fff}
 .brand svg{flex:none}
 .brand .red{stroke:var(--red)}
 .brand .redfill{fill:var(--red)}
-.brand b{display:block;font:700 1.12rem/1.1 Inter,system-ui,sans-serif;letter-spacing:-.02em}
-.brand small{display:block;font:500 .6rem Inter,system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-/* Light header so the logo shows in its own colours */
-header.site{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:16px 0}
