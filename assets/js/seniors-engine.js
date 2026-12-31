@@ -6,7 +6,8 @@ const R = {
   cppMax65: 1578.42,      // maximum new CPP at 65, January 2027
   ympe: 76700,            // 2027 earnings ceiling
   recoveryStart: 97801,   // OAS recovery tax threshold, 2027 income
-  recoveryRate: 0.15
+  recoveryRate: 0.15,
+  gisLimit: {single: 23208, spOAS: 30672, spAllow: 42960, spNone: 55632}  // full-OAS income cut-offs
 };
 const floor4 = x => Math.floor(x / 4) * 4;
 const countedWork = w => Math.max(0, w - Math.min(w, 5000) - 0.5 * Math.min(Math.max(w - 5000, 0), 10000));
@@ -35,16 +36,45 @@ function gisMonthly(status, income, oasBefore75) {
   const top = Math.max(0, rate.top - floor4(c) / 4);
   return Math.round((basic + top) * 100) / 100;
 }
+/* Residence, legal status and sponsorship tests (Service Canada rules).
+   p.outside: living outside Canada. p.legal === false: not a citizen or legal resident.
+   p.sponsor: no | yes | exception | before (before = agreement or qualification predates October 1, 2025). */
+function rules(p) {
+  const years = Math.floor(p.res65 + (p.oasStart - 65)), need = p.outside ? 20 : 10;
+  const oas = p.legal !== false && years >= need;
+  const gis = !oas || p.outside ? 'no' : p.sponsor === 'before' ? 'ask' : p.sponsor === 'yes' || (p.sponsored && p.sponsor !== 'exception') ? 'no' : 'yes';
+  return {years, need, oas, gis};
+}
+/* The conditions shown to the visitor. r = yearAt(p, age). */
+function eligibility(p, r) {
+  const k = rules(p), sponsored = p.sponsor === 'yes' || (p.sponsored && p.sponsor !== 'before');
+  const limit = R.gisLimit[p.status], partial = oasBase(p.res65, p.oasStart) < R.oas - 0.01;
+  const oas = [
+    [true, 'Age 65 or older when payments start'],
+    [p.legal !== false, p.outside ? 'Canadian citizen or legal resident on the day before you left Canada' : 'Canadian citizen or legal resident when your application is approved'],
+    [k.years >= k.need, `At least ${k.need} years in Canada after age 18 (${p.outside ? 'living outside Canada' : 'living in Canada'}). You entered ${Math.max(0, k.years)}.`]
+  ];
+  const gis = [
+    [k.oas, 'You receive the OAS pension'],
+    [!p.outside, 'You live in Canada. GIS stops after more than 6 months away.'],
+    [p.sponsor === 'before' ? null : !sponsored, p.sponsor === 'before' ? 'Sponsorship from before October 1, 2025: ask Service Canada which rules apply to you' : 'Not under a sponsorship agreement']
+  ];
+  if (k.oas && k.gis === 'yes') gis.push([r.gis > 0, `Income low enough. Income counted here: $${Math.round(r.income).toLocaleString('en-CA')} a year${partial ? ' (the limit is different with a partial OAS pension)' : `; limit $${limit.toLocaleString('en-CA')}`}.`]);
+  return {oas, gis, oasState: k.oas ? 'yes' : 'no',
+    gisState: k.gis === 'yes' && !(r.gis > 0) ? 'no' : k.gis};
+}
 /* One year at a given age. p = the visitor's answers. */
 function yearAt(p, age) {
   const cpp = age >= p.cppStart ? p.cppFixed ?? cppAt(p.cpp65, p.cppStart) : 0;
-  const before75 = age >= p.oasStart ? oasBase(p.res65, p.oasStart) : 0;
+  const k = rules(p);
+  const before75 = age >= p.oasStart && k.oas ? oasBase(p.res65, p.oasStart) : 0;
   const oas = before75 * (age >= 75 ? 1.1 : 1);
   const work = age < p.stopWork ? p.work : 0;
   const couple = p.status !== 'single';
   const income = cpp * 12 + p.other + countedWork(work)
     + (couple ? p.spCpp * 12 + p.spOther + countedWork(p.spWork) : 0);
-  const gis = (before75 > 0 && age >= 65 && !p.sponsored) ? gisMonthly(p.status, income, before75) : 0;
+  const overLimit = before75 >= R.oas - 0.01 && income >= R.gisLimit[p.status];
+  const gis = (before75 > 0 && age >= 65 && k.gis === 'yes' && !overLimit) ? gisMonthly(p.status, income, before75) : 0;
   const net = oas * 12 + cpp * 12 + p.other + work;
   const recovery = Math.min(oas * 12, Math.max(0, net - R.recoveryStart) * R.recoveryRate);
   return {age, cpp, oas, gis, work, income, recovery,
