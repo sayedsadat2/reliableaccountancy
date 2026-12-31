@@ -87,7 +87,7 @@ header.top{padding:0;color:var(--ink)}nav.jump{position:static;display:flex;flex
 <div class="two"><label>CPP, per month ($)<input id="spcpp" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label><label>Other income, per year ($)<input id="spother" type="number" min="0" step="500" value="0" inputmode="numeric"></label></div>
 <label>Job or self-employment, per year ($)<input id="spwork" type="number" min="0" step="500" value="0" inputmode="numeric"></label>
 </div></fieldset>
-<button type="button" class="btn sm" id="print">Print or save as PDF</button>
+<div class="actions"><button type="button" class="btn solid sm" id="calc-btn">Calculate</button><button type="button" class="btn sm" id="print">Print or save as PDF</button></div>
 </form>
 <div class="tool out" aria-live="polite"><h2>Your estimate</h2>
 <div class="kick" id="when"></div>
@@ -230,6 +230,7 @@ function update() {
 }
 $('f').addEventListener('input', update);
 $('f').addEventListener('change', update);
+$('calc-btn').addEventListener('click', () => { update(); const o = document.querySelector('.out'); o.setAttribute('tabindex', '-1'); o.scrollIntoView({behavior: 'smooth', block: 'start'}); o.focus({preventScroll: true}); });
 $('print').addEventListener('click', () => window.print());
 update();
 
