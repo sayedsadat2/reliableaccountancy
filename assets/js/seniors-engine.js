@@ -39,8 +39,11 @@ function gisMonthly(status, income, oasBefore75) {
 /* Residence, legal status and sponsorship tests (Service Canada rules).
    p.outside: living outside Canada. p.legal === false: not a citizen or legal resident.
    p.sponsor: no | yes | exception | before (before = agreement or qualification predates October 1, 2025). */
+function startOas(p) {
+  return p.outside || p.fixedStart ? p.oasStart : Math.max(p.oasStart, 65 + Math.ceil(10 - p.res65));
+}
 function rules(p) {
-  const years = Math.floor(p.res65 + (p.oasStart - 65)), need = p.outside ? 20 : 10;
+  const years = Math.floor(p.res65 + (startOas(p) - 65)), need = p.outside ? 20 : 10;
   const oas = p.legal !== false && years >= need;
   const gis = !oas || p.outside ? 'no' : p.sponsor === 'before' ? 'ask' : p.sponsor === 'yes' || (p.sponsored && p.sponsor !== 'exception') ? 'no' : 'yes';
   return {years, need, oas, gis};
@@ -48,7 +51,7 @@ function rules(p) {
 /* The conditions shown to the visitor. r = yearAt(p, age). */
 function eligibility(p, r) {
   const k = rules(p), sponsored = p.sponsor === 'yes' || (p.sponsored && p.sponsor !== 'before');
-  const limit = R.gisLimit[p.status], partial = oasBase(p.res65, p.oasStart) < R.oas - 0.01;
+  const limit = R.gisLimit[p.status], partial = oasBase(p.res65, startOas(p)) < R.oas - 0.01;
   const oas = [
     [true, 'Age 65 or older when payments start'],
     [p.legal !== false, p.outside ? 'Canadian citizen or legal resident on the day before you left Canada' : 'Canadian citizen or legal resident when your application is approved'],
@@ -67,7 +70,8 @@ function eligibility(p, r) {
 function yearAt(p, age) {
   const cpp = age >= p.cppStart ? p.cppFixed ?? cppAt(p.cpp65, p.cppStart) : 0;
   const k = rules(p);
-  const before75 = age >= p.oasStart && k.oas ? oasBase(p.res65, p.oasStart) : 0;
+  const s = startOas(p);
+  const before75 = age >= s && k.oas ? oasBase(p.res65, s) : 0;
   const oas = before75 * (age >= 75 ? 1.1 : 1);
   const work = age < p.stopWork ? p.work : 0;
   const couple = p.status !== 'single';

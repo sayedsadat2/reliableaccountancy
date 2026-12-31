@@ -65,8 +65,8 @@ header.top{padding:0;color:var(--ink)}nav.jump{position:static;display:flex;flex
 <div class="tools-grid calc" id="estimate">
 <form id="f" class="tool" autocomplete="off" onsubmit="return false">
 <fieldset><legend>1. About you</legend><div class="fields">
-<div class="two"><label>Your age now<input id="age" type="number" min="50" max="105" value="65" inputmode="numeric"></label><label>Plan to age<input id="end" type="number" min="70" max="105" value="90" inputmode="numeric"></label></div>
-<label>Years lived in Canada after age 18, counted to age 65<input id="res" type="number" min="0" max="47" value="40" inputmode="numeric"><small>Arrived at 45? Enter 20. Born here or arrived by 25? Enter 40.</small></label>
+<div class="two"><label>Your age now<input id="age" type="number" min="50" max="105" value="65" inputmode="numeric"></label><label>Show totals up to age<input id="end" type="number" min="70" max="105" value="90" inputmode="numeric"></label></div>
+<label>Years lived in Canada after age 18, up to today<input id="res" type="number" min="0" max="87" value="40" inputmode="numeric"><small>Example: age 75 and arrived 10 years ago? Enter 10. Born here? Enter your age minus 18.</small></label>
 <label>Marital status<select id="status"><option value="single">Single, widowed or divorced</option><option value="spOAS">Spouse or partner gets OAS</option><option value="spAllow">Spouse or partner gets the Allowance (age 60 to 64)</option><option value="spNone">Spouse or partner gets neither</option></select></label>
 <label>Where will you live while receiving OAS?<select id="live"><option value="in">In Canada</option><option value="out">Outside Canada (more than 6 months)</option></select></label>
 <label>Canadian citizen or legal resident? (If abroad: were you on the day before you left?)<select id="legal"><option value="yes">Yes</option><option value="no">No</option></select></label>
@@ -146,7 +146,7 @@ for (let a = 65; a <= 70; a++) $('oass').add(new Option(a, a));
 
 function answers() {
   const mode = $('cppmode').value, status = $('status').value, couple = status !== 'single';
-  const p = {status, res65: num('res', 0, 47), cppStart: +$('cpps').value, oasStart: +$('oass').value,
+  const p = {status, res65: num('res', 0, 87) - (num('age', 50, 105) - 65), cppStart: +$('cpps').value, oasStart: +$('oass').value,
     stopWork: num('stop', 0, 110), work: num('work'), other: num('other'), sponsor: $('spon').value, sponsored: $('spon').value === 'yes', outside: $('live').value === 'out', legal: $('legal').value === 'yes',
     spCpp: couple ? num('spcpp') : 0, spOther: couple ? num('spother') : 0, spWork: couple ? num('spwork') : 0};
   if (mode === 'none') p.cpp65 = 0;
@@ -179,7 +179,7 @@ function update() {
   $('cpps').disabled = mode === 'none';
   $('w-sp').hidden = $('status').value === 'single';
   const p = answers(), age = Math.round(num('age', 50, 105)), end = Math.max(age, Math.round(num('end', 70, 105)));
-  const at = Math.max(age, 65, p.oasStart), r = yearAt(p, at);
+  const at = Math.max(age, 65, startOas(p)), r = yearAt(p, at);
   $('when').textContent = age >= at ? `Estimate at your age, ${at}` : `Estimate at age ${at}`;
   $('total').textContent = money(r.monthly) + ' a month';
   $('sub').textContent = `About ${money(r.annual)} a year before income tax. Includes CPP, OAS and GIS${r.recovery ? ', less OAS recovery tax' : ''}.`;
@@ -200,6 +200,7 @@ function update() {
   if (r.recovery) notes.push(`Your income is high enough for OAS recovery tax of about ${money(r.recovery)} a year.`);
   if (p.status === 'spOAS') notes.push('These are your amounts only. Your spouse receives their own OAS and GIS.');
   if (r.work > 0) notes.push(`This includes ${money(r.work)} of work income in the GIS test. After you stop working, see the chart below.`);
+  if (rules(p).oas && startOas(p) > p.oasStart) notes.push(`You reach 10 years in Canada at about age ${startOas(p)}, so OAS starts then, not earlier.`);
   const e = eligibility(p, r), words = {yes: 'you appear to meet the conditions', no: 'you do not appear to qualify', ask: 'ask Service Canada'};
   const el = (tag, text, cls) => Object.assign(document.createElement(tag), {textContent: text, className: cls || ''});
   const block = (name, state, list) => {
